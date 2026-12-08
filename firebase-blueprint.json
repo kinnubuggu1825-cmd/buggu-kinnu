@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Studio creator account profile, credits balance, plan tier, and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["creator", "admin"] },
+        "plan": { "type": "string", "enum": ["starter", "pro", "studio"] },
+        "credits": { "type": "integer" },
+        "dailyLimit": { "type": "integer" },
+        "totalGenerations": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "plan", "credits", "dailyLimit", "totalGenerations", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Elevated administrator access marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "Project organization folder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "color": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "color", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Multi-scene video studio project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "folderId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:3"] },
+        "resolution": { "type": "string", "enum": ["720p", "1080p", "4k"] },
+        "fps": { "type": "integer" },
+        "defaultDuration": { "type": "integer" },
+        "visualStyle": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "in_production", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "folderId", "name", "description", "aspectRatio", "resolution", "fps", "defaultDuration", "visualStyle", "status", "createdAt", "updatedAt"]
+    },
+    "Scene": {
+      "title": "Scene",
+      "description": "Individual video scene inside a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderIndex": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mode": { "type": "string", "maxLength": 64 },
+        "prompt": { "type": "string", "maxLength": 3000 },
+        "duration": { "type": "integer" },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:3"] },
+        "resolution": { "type": "string", "enum": ["720p", "1080p", "4k"] },
+        "fps": { "type": "integer" },
+        "quality": { "type": "string", "maxLength": 40 },
+        "cameraMovement": { "type": "string", "maxLength": 64 },
+        "cameraAngle": { "type": "string", "maxLength": 64 },
+        "lighting": { "type": "string", "maxLength": 64 },
+        "visualStyle": { "type": "string", "maxLength": 64 },
+        "motionIntensity": { "type": "string", "maxLength": 40 },
+        "background": { "type": "string", "maxLength": 240 },
+        "colorGrading": { "type": "string", "maxLength": 64 },
+        "lookType": { "type": "string", "enum": ["realistic", "animated"] },
+        "characterIds": { "type": "array" },
+        "referenceImageUrl": { "type": "string", "maxLength": 512 },
+        "videoUrl": { "type": "string", "maxLength": 512 },
+        "thumbnailUrl": { "type": "string", "maxLength": 512 },
+        "audioUrl": { "type": "string", "maxLength": 512 },
+        "dialogueText": { "type": "string", "maxLength": 1500 },
+        "subtitleText": { "type": "string", "maxLength": 1500 },
+        "interactionId": { "type": "string", "maxLength": 256 },
+        "status": { "type": "string", "enum": ["draft", "generating", "ready", "failed"] },
+        "errorMessage": { "type": "string", "maxLength": 600 },
+        "providerId": { "type": "string", "maxLength": 64 },
+        "creditCost": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "orderIndex", "title", "mode", "prompt", "duration", "aspectRatio", "resolution", "fps", "quality", "cameraMovement", "cameraAngle", "lighting", "visualStyle", "motionIntensity", "background", "colorGrading", "lookType", "characterIds", "referenceImageUrl", "videoUrl", "thumbnailUrl", "audioUrl", "dialogueText", "subtitleText", "interactionId", "status", "errorMessage", "providerId", "creditCost", "createdAt", "updatedAt"]
+    },
+    "Character": {
+      "title": "Character",
+      "description": "Reusable character consistency profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "faceDetails": { "type": "string", "maxLength": 500 },
+        "hairstyle": { "type": "string", "maxLength": 300 },
+        "clothes": { "type": "string", "maxLength": 500 },
+        "bodyShape": { "type": "string", "maxLength": 300 },
+        "appearanceNotes": { "type": "string", "maxLength": 600 },
+        "referenceImageUrl": { "type": "string", "maxLength": 512 },
+        "voicePreset": { "type": "string", "maxLength": 64 },
+        "voiceLanguage": { "type": "string", "maxLength": 40 },
+        "voiceStyle": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "description", "faceDetails", "hairstyle", "clothes", "bodyShape", "appearanceNotes", "referenceImageUrl", "voicePreset", "voiceLanguage", "voiceStyle", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Saved image, video, voiceover, music, or SFX asset.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["image", "video", "audio", "music", "sfx"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "prompt": { "type": "string", "maxLength": 2500 },
+        "style": { "type": "string", "maxLength": 100 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "duration": { "type": "number" },
+        "aspectRatio": { "type": "string", "maxLength": 20 },
+        "provider": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectId", "type", "title", "prompt", "style", "url", "mimeType", "duration", "aspectRatio", "provider", "createdAt"]
+    },
+    "GenerationJob": {
+      "title": "GenerationJob",
+      "description": "AI generation job ledger and error monitor entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["video", "image", "audio", "music", "story", "transcribe", "lipsync"] },
+        "provider": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 120 },
+        "prompt": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed"] },
+        "creditCost": { "type": "integer" },
+        "errorMessage": { "type": "string", "maxLength": 800 },
+        "outputUrl": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectId", "type", "provider", "model", "prompt", "status", "creditCost", "errorMessage", "outputUrl", "createdAt", "updatedAt"]
+    },
+    "AdminConfig": {
+      "title": "AdminConfig",
+      "description": "Global studio settings, provider configuration, and plan tiers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "defaultVideoDuration": { "type": "integer" },
+        "maxSceneDuration": { "type": "integer" },
+        "defaultProvider": { "type": "string", "maxLength": 80 },
+        "videoCostPerGen": { "type": "integer" },
+        "imageCostPerGen": { "type": "integer" },
+        "audioCostPerGen": { "type": "integer" },
+        "musicCostPerGen": { "type": "integer" },
+        "storyCostPerGen": { "type": "integer" },
+        "starterCredits": { "type": "integer" },
+        "proCredits": { "type": "integer" },
+        "studioCredits": { "type": "integer" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "defaultVideoDuration", "maxSceneDuration", "defaultProvider", "videoCostPerGen", "imageCostPerGen", "audioCostPerGen", "musicCostPerGen", "storyCostPerGen", "starterCredits", "proCredits", "studioCredits", "maintenanceMode", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Creator account profile, credits, and subscription plan."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Explicit administrator privileges."
+    },
+    "/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/Folder" },
+      "description": "User-owned project folders."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User-owned video studio projects."
+    },
+    "/projects/{projectId}/scenes/{sceneId}": {
+      "schema": { "$ref": "#/entities/Scene" },
+      "description": "Scenes belonging to a studio project."
+    },
+    "/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/Character" },
+      "description": "Reusable character profiles for consistency."
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Saved images, videos, voiceovers, music, and sound effects."
+    },
+    "/generationJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/GenerationJob" },
+      "description": "AI generation job execution history and error logs."
+    },
+    "/adminConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminConfig" },
+      "description": "Global platform credit pricing, plans, and generation defaults."
+    }
+  }
+}
